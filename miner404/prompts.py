@@ -463,6 +463,18 @@ JUDGE_HABIT = (" How the judge reacts, measured on hundreds of renders like thes
                " photo: an area of flat colour where the photo shows material, shading, reflection or pattern; a print, seam, weave or edge that is blurred, coarse or only hinted at; speckle or random noise the photo"
                " does not show.")
 
+LOOK_AGAIN = (' Name to yourself what this object is, what it is made of and how such a thing is built, down to the maker, model or species when you recognise it, and let that knowledge decide the parts,'
+              ' joints and thicknesses where the photo leaves them open.'
+              ' Besides the other corrections, take the one part that most gives the module away as a computer model, because it is plainer or simpler than in the photo, and rebuild that part completely'
+              ' with the form and the surface it really has.'
+              ' Real things have no infinitely sharp edges, and their parts do not melt into each other: give visible edges the rounding or bevel the photo shows, and give parts that meet the narrow gap,'
+              ' step or dark line that is visible between them.'
+              ' Draw every print, label, weave and pattern finely enough that a detail one hundredth as wide as the object stays crisp, with the colours, spacing and direction it has in the photo.'
+              ' The cameras 30 degrees to the left and to the right show how deep the object is and what its sides look like. Check there that each part reaches as far to the front and back as such a part'
+              ' really does, and that the sides are finished as carefully as the front.'
+              ' In the paired close-ups compare light with light and shadow with shadow: where a part of the module is lighter, darker, greyer or more colourful than in the photo, change its base colour,'
+              ' roughness or metalness until the two halves could be the same material.')
+
 
 def view_marks(marks: list[float]) -> str:
     order = sorted(range(4), key=marks.__getitem__)

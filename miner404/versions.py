@@ -407,14 +407,14 @@ def _mixed_passes(old: tuple[Step, ...]) -> tuple[Step, ...]:
     return (asked(_FREE), materials, asked(plain.nudge), asked(materials.nudge, True), strict, asked(strict.nudge), materials, asked(strict.nudge, True))
 
 
-def _asked_twice(plan: StagePlan) -> StagePlan:
+def _asked_twice(plan: StagePlan, look: str = "") -> StagePlan:
     """The first strong edit asked for twice, the second time on top of its own result when the networks do not put that far below, with the nine enlarged parts
-    of the photo and the networks' marks of the four views; the short passes are all by gpt-6-luna."""
+    of the photo and the networks' marks of the four views; the second request can also say how to look for what is left. The short passes are all by gpt-6-luna."""
     first, *others = plan.finals
     assert first.rewrites == (('gpt-6.3-astra', 'high'),) and first.nudge.startswith(_DETAILS) and not first.only_first, first
-    asked = _replace(first, close=True, plain=True, nudge=_FREE + prompts.VIEWS_SLOT + prompts.JUDGE_HABIT + _ROOMY + prompts.COMPACT)
+    asked, again = (_replace(first, close=True, plain=True, nudge=_FREE + prompts.VIEWS_SLOT + prompts.JUDGE_HABIT + more + _ROOMY + prompts.COMPACT) for more in ("", look))
     return _replace(plan, again=True, stacked=True, fan=_mixed_passes(tuple(step for step in plan.fan if step.rewrites[0][0] == 'gpt-6-luna')), fan_held=0,
-                    finals=(asked, asked, *(step for step in others if step.only_first)))
+                    finals=(asked, again, *(step for step in others if step.only_first)))
 
 
 def _short_second_line(plan: StagePlan) -> StagePlan:
@@ -422,7 +422,7 @@ def _short_second_line(plan: StagePlan) -> StagePlan:
     return _replace(plan, line_paths=(hinted, bare[:2]))
 
 
-ABOVE_PLANS['one2t'] = _asked_twice(ABOVE_PLANS['one2f'])
+ABOVE_PLANS['one2t'] = _asked_twice(ABOVE_PLANS['one2f'], prompts.LOOK_AGAIN)
 ABOVE_PLANS['lpkct'] = _short_second_line(_asked_twice(ABOVE_PLANS['lpkcf']))
 ABOVE, BELOW = 'one2t', 'lpkct'
 _PLAN_ABOVE = ABOVE_PLANS[ABOVE]

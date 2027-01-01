@@ -29,7 +29,8 @@ which keeps its plans in `miner404/versions.py`; its sources are in the credits.
   They get short instructions in place of the long ones of the rounds, and are asked for the edits at once, without a
   list of differences first and with compact new code. The four close-ups of the module are drawn on white. The request gives the
   comparer's mark of each of the four views, names the weakest and the strongest one and asks to begin with the weakest;
-  it also says which faults cost the most in duels before our local copy of the judge. The photo is shown once more at
+  it also says which faults cost the most in duels before our local copy of the judge. For photos of 1,328 pixels the second
+  request adds how to look for what is left to correct (`LOOK_AGAIN` in `miner404/prompts.py`). The photo is shown once more at
   the end of the request, as a JPEG. The text verbosity of these calls is set to high.
 - For photos of other sizes two separate lines start from the draft, two rounds in the first and one in the second. The
   first line follows our notes: materials and shape first, then what usually costs most in a comparison. The second line
@@ -175,7 +176,7 @@ e347cc28, the winner of that round, taken as published, with these changes of ou
   (`run_again` in `miner404/pipeline.py`, `_asked_twice` in `miner404/versions.py`).
 - The late edits are asked for differently: short instructions, no list first, the comparer's marks of the four views,
   what costs the most before the judge, nine enlarged parts of the photo, the photo once more at the end, close-ups on
-  white (`plain_edit`, `view_marks`, `JUDGE_HABIT` and `EDIT_INSTRUCTIONS` in `miner404/prompts.py`).
+  white (`plain_edit`, `view_marks`, `JUDGE_HABIT`, `LOOK_AGAIN` and `EDIT_INSTRUCTIONS` in `miner404/prompts.py`).
 - All short passes of the last step go to gpt-6-luna, five of the eight are asked for like the late edits (`_mixed_passes`
   in `miner404/versions.py`), and no credits are held back for them.
 - The three networks of the comparer were trained further by us, 14 to 16 minutes each on one graphics card: on the published
